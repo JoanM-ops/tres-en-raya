@@ -1,0 +1,217 @@
+=========================================================
+  EVIDENCIA DE HISTORIAL — PROYECTO TRES EN RAYA
+  Titulo: Del Grano a la Taza
+  Estudiante: Joan Manuel Pérez Tejeda | 100228758
+=========================================================
+
+---------------------------------------------------------
+PASO 1 — Configuración del proyecto
+---------------------------------------------------------
+- Se creó el proyecto React con Vite (npm create vite@latest)
+- Archivos generados: src/, package.json, README.md
+- Se instalaron las dependencias con: npm install
+- Se verificó que npm run dev funciona correctamente
+- Puerto de desarrollo: http://localhost:5173
+
+---------------------------------------------------------
+PASO 2 — Estructura de componentes
+---------------------------------------------------------
+- Se creó el componente principal App (src/App.jsx)
+- Se creó el subcomponente Celda para cada casilla del tablero
+- El componente Celda recibe las props:
+    valor, onClick, esGanadora, jugadorActual
+- Se crearon los componentes FichaGrano y FichaGreca
+  que renderizan imágenes reales en lugar de texto X/O
+- Se separaron los estilos en App.css e index.css
+- Se organizaron los recursos en carpetas:
+    src/imagenes/ → grano.png, greca.png
+    src/audios/   → juliana.mp3, llego_el_pavo.mp3,
+                    ojala_que_llueva_cafe.mp3,
+                    pena_por_ti.mp3, feliz.mp3,
+                    ganador.mp3
+
+---------------------------------------------------------
+PASO 3 — Lógica del juego con useState
+---------------------------------------------------------
+- Se declaró `tablero` con useState(Array(9).fill(null))
+  Representa las 9 celdas, todas vacías al inicio.
+
+- Se declaró `jugadorActual` con useState('X')
+  Controla de quién es el turno. Alterna entre 'X' y 'O'.
+
+- Se declaró `marcador` con useState({ X: 0, O: 0, empates: 0 })
+  Guarda los puntos de cada jugador entre partidas.
+
+- Se declaró `juegoTerminado` con useState(false)
+  Impide que se siga jugando tras detectar ganador o empate.
+
+- Se declaró `celdasGanadoras` con useState([])
+  Almacena los índices de las 3 celdas de la línea ganadora.
+
+- Se declaró `modo` con useState('seleccion')
+  Controla si se está en el menú, modo 2 jugadores o vs máquina.
+
+- Se declaró `ganadorActual` con useState('')
+  Guarda el nombre del ganador para mostrar la celebración.
+
+- Se declaró `radioEncendida` con useState(false)
+  Controla si la radio está reproduciendo música.
+
+- Se declaró `cancionActivaIndex` con useState(0)
+  Índice de la canción activa dentro del array CANCIONES.
+
+- Se declaró `primeraJugadaHumana` con useState(null)
+  Guarda la casilla donde el humano abrió el juego,
+  para controlar la dificultad de la IA.
+
+---------------------------------------------------------
+PASO 4 — Detección del ganador
+---------------------------------------------------------
+- Se definió el array COMBINACIONES_GANADORAS con las 8
+  posibles líneas ganadoras (3 filas, 3 columnas, 2 diagonales).
+
+- La función verificarGanador(tablero) recorre cada combinación
+  y retorna el ganador y sus celdas si encuentra coincidencia,
+  o null si no hay ganador todavía.
+
+---------------------------------------------------------
+PASO 5 — Modo vs Máquina con algoritmo Minimax
+---------------------------------------------------------
+- Se implementó la función minimax(tablero, esMaximizador)
+  que evalúa recursivamente todos los movimientos posibles
+  y retorna el puntaje óptimo para la IA.
+
+- Se implementó mejorMovimientoIA(tablero, primeraJugadaHumana)
+  que usa Minimax para encontrar el mejor movimiento.
+
+- Se agregó una condición de dificultad:
+  Si el jugador humano abre en casilla 6 u 8 (esquinas inferiores),
+  la máquina juega al azar en lugar de Minimax, permitiendo
+  que el jugador pueda ganar.
+  En cualquier otra casilla, la IA juega perfecto.
+
+- El turno de la IA se ejecuta con un delay de 400ms
+  usando setTimeout dentro de un useEffect para simular
+  que la máquina "está pensando".
+
+---------------------------------------------------------
+PASO 6 — useEffect para localStorage
+---------------------------------------------------------
+- Se usó useEffect con [marcador] como dependencia.
+- Cada vez que cambia el marcador, se guarda en localStorage:
+  localStorage.setItem('marcador-quisqueya', JSON.stringify(marcador))
+- Al cargar la app, se inicializa el estado leyendo localStorage.
+- Esto permite que el marcador NO se borre al recargar la página.
+
+---------------------------------------------------------
+PASO 7 — Sistema de audio con useRef y Web Audio API
+---------------------------------------------------------
+- Se usó useRef para guardar referencias a los objetos Audio
+  sin causar re-renders innecesarios:
+    radioRef    → referencia a la canción activa
+    ganadorRef  → referencia al audio de victoria
+
+- Se separó el manejo del audio en dos useEffect:
+    Efecto 1: crea el objeto Audio cuando cambia cancionActivaIndex
+    Efecto 2: hace play/pause según el estado de radioEncendida
+  Esto evita que la canción se reinicie al interactuar con el juego.
+
+- Se implementó la Web Audio API para efectos de sonido
+  generados en tiempo real sin archivos externos:
+    reproducirGolpeCafe()  → sonido al colocar el grano
+    reproducirClinkGreca() → sonido al colocar la greca
+    reproducirTambora()    → celebración al ganar (con radio encendida)
+    reproducirGrecaSubiendo() → sonido al iniciar una partida
+
+- Se usó la Speech Synthesis API para frases habladas:
+    "Ay ombe"  → cuando la máquina gana
+    "Tablas"   → cuando hay empate
+
+---------------------------------------------------------
+PASO 8 — Radio dominicana con 5 canciones
+---------------------------------------------------------
+- Se definió el array CANCIONES con 5 temas dominicanos:
+    Juliana, Llego el pavo, Ojalá que llueva café,
+    Pena por ti, feliz
+
+- Se implementó navegación entre canciones con botones ◀ ▶
+- Al terminar una canción pasa automáticamente a la siguiente
+- Si la radio está apagada y el jugador gana, suena ganador.mp3
+- Al dar Nueva Partida, el audio de victoria se para inmediatamente
+
+---------------------------------------------------------
+PASO 9 — Feedback visual (hover fantasma)
+---------------------------------------------------------
+- Se agregó la clase .hover-preview dentro de cada Celda
+- Al pasar el mouse por una celda vacía, aparece la ficha
+  del jugador actual al 35% de opacidad
+- Esto indica visualmente qué ficha se va a colocar
+  antes de hacer clic
+
+---------------------------------------------------------
+PASO 10 — Animación de celebración
+---------------------------------------------------------
+- Al ganar, aparece una taza de café animada con vapor
+- Si gana la máquina, la taza aparece derramada
+- El mensaje cambia según quién ganó y el modo de juego
+
+---------------------------------------------------------
+PASO 11 — Estilos CSS
+---------------------------------------------------------
+- Se aplicaron colores de la bandera dominicana:
+    Azul  → #002D62
+    Rojo  → #CE1126
+    Dorado (acento) → #FFD700
+- Se creó la clase .activo para iluminar la tarjeta del jugador
+  cuyo turno es con box-shadow dorado y transform: scale(1.03)
+- Se añadieron animaciones CSS:
+    @keyframes aparecer     → zoom-in al marcar una celda
+    @keyframes pulsoGanador → pulso en las celdas ganadoras
+- Se usaron Google Fonts: Bebas Neue (títulos) y Nunito (texto)
+- Se ajustaron márgenes, bordes redondeados y efectos hover
+
+---------------------------------------------------------
+PASO 12 — Pruebas realizadas
+---------------------------------------------------------
+[x] X gana en fila superior (celdas 0-1-2)
+[x] O gana en columna derecha (celdas 2-5-8)
+[x] X gana en diagonal (celdas 0-4-8)
+[x] Empate con tablero lleno sin ganador
+[x] Botón "Nueva Partida" reinicia el tablero
+[x] El marcador persiste al recargar la página (localStorage)
+[x] No se puede hacer clic en celdas ya ocupadas
+[x] No se puede hacer clic después de que el juego terminó
+[x] La IA juega correctamente en modo vs Máquina
+[x] Abriendo en casilla 6 u 8 la máquina comete errores
+[x] La radio reproduce las 5 canciones en orden
+[x] Los botones ◀ ▶ navegan entre canciones correctamente
+[x] El audio de victoria suena solo si la radio está apagada
+[x] Nueva Partida para el audio de victoria inmediatamente
+[x] El hover muestra la ficha fantasma en celdas vacías
+[x] La taza de café aparece al ganar
+[x] La taza derramada aparece cuando gana la máquina
+
+---------------------------------------------------------
+OBSERVACIONES FINALES
+---------------------------------------------------------
+El proyecto cumple con todos los requisitos solicitados y fue
+extendido con funcionalidades adicionales:
+
+Requisitos base: tablero 3x3, useState, detección de
+ganador/empate, botón reiniciar, localStorage con useEffect,
+estilos CSS con colores patrios.
+
+Funcionalidades extra: modo vs Máquina con Minimax,
+sistema de audio con Web Audio API, radio con 5 canciones
+dominicanas reales, fichas con imágenes reales (grano y greca),
+hover fantasma, animación de celebración con taza de café,
+Speech Synthesis API para frases habladas.
+
+La parte más difícil fue el manejo del audio: lograr que la
+radio no reiniciara la canción al interactuar con el tablero
+requirió separar la lógica en dos useEffect distintos,
+uno para crear el objeto Audio y otro para el play/pause.
+
+=========================================================
+  FIN DEL HISTORIAL
+=========================================================

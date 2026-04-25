@@ -1,0 +1,671 @@
+/* =============================================
+   Titulo: Del Grano a la Taza
+   Estudiante: Joan Manuel Pérez Tejeda | 100228758
+   Descripción: Tres en Raya con temática dominicana.
+   ============================================= */
+
+/* --- Contenedor principal --- */
+.juego-wrapper {
+  max-width: 480px;
+  width: 100%;
+}
+
+/* --- Cabecera --- */
+.cabecera {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.titulo-principal {
+  font-family: 'Nunito', sans-serif;
+  font-size: 2.6rem;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+  text-shadow: 3px 3px 0 rgba(0,0,0,0.35);
+}
+
+.titulo-sub {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.8);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-top: 0.25rem;
+}
+
+.radio-widget {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  z-index: 999;
+  width: min(240px, calc(100vw - 24px));
+}
+
+.barra-radio {
+  display: block;
+}
+
+.btn-radio {
+  width: 100%;
+  padding: 0.58rem 0.8rem;
+  border-radius: 14px;
+  border: 2px solid rgba(255,255,255,0.22);
+  background: linear-gradient(135deg, rgba(0,45,98,0.24), rgba(206,17,38,0.18));
+  color: #fff;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.76rem;
+  font-weight: 900;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 12px 28px rgba(0,0,0,0.24);
+}
+
+.btn-radio:hover {
+  transform: translateY(-2px) scale(1.01);
+  border-color: rgba(255,215,0,0.5);
+  background: linear-gradient(135deg, rgba(0,45,98,0.32), rgba(206,17,38,0.26));
+}
+
+.btn-radio.activa {
+  background: linear-gradient(135deg, rgba(255,215,0,0.26), rgba(206,17,38,0.22));
+  border-color: rgba(255,215,0,0.55);
+  color: #ffe38a;
+  box-shadow: 0 0 18px rgba(255,215,0,0.18), 0 12px 28px rgba(0,0,0,0.18);
+}
+
+.panel-emisoras {
+  margin: 0.55rem 0 0;
+  padding: 0.55rem 0.6rem;
+  width: 100%;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.14);
+}
+
+.panel-emisoras-juego {
+  margin-bottom: 1.1rem;
+}
+
+.emisoras-lista {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.controles-emisora {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+}
+
+.btn-control-emisora {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 2px solid rgba(255,255,255,0.18);
+  background: rgba(255,255,255,0.08);
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 900;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.btn-control-emisora:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255,215,0,0.5);
+  background: rgba(255,255,255,0.14);
+}
+
+.pantalla-emisora {
+  min-width: 110px;
+  padding: 0.5rem 0.6rem;
+  border-radius: 999px;
+  border: 2px solid rgba(255,255,255,0.18);
+  background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+  text-align: center;
+  color: #fff;
+}
+
+.pantalla-emisora strong {
+  display: block;
+  font-size: 0.85rem;
+  letter-spacing: 0.03em;
+}
+
+/* --- Marcador --- */
+.marcador {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+  align-items: center;
+}
+
+.tarjeta-jugador {
+  background: rgba(255,255,255,0.12);
+  border: 2px solid rgba(255,255,255,0.2);
+  border-radius: 16px;
+  padding: 0.75rem 0.5rem;
+  text-align: center;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tarjeta-jugador.activo {
+  background: rgba(255,255,255,0.25);
+  border-color: #FFD700;
+  box-shadow: 0 0 20px rgba(255,215,0,0.4);
+  transform: scale(1.03);
+}
+
+.simbolo-graca {
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.simbolo-graca .ficha-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  animation: none;
+}
+
+.nombre-jugador {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.9);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-top: 0.2rem;
+}
+
+.puntos {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2rem;
+  color: #FFD700;
+  line-height: 1;
+  margin-top: 0.1rem;
+}
+
+.centro-marcador { text-align: center; }
+
+.vs {
+  display: block;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.4rem;
+  color: rgba(255,255,255,0.6);
+}
+
+.caja-empates {
+  background: rgba(255,255,255,0.08);
+  border-radius: 10px;
+  padding: 0.3rem 0.5rem;
+  margin-top: 0.4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.label-empates {
+  font-size: 0.65rem;
+  color: rgba(255,255,255,0.6);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.num-empates {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.1rem;
+  color: rgba(255,255,255,0.7);
+}
+
+/* --- Barra de estado --- */
+.barra-estado {
+  text-align: center;
+  margin-bottom: 1rem;
+  min-height: 2.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.texto-estado {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fff;
+  background: rgba(0,0,0,0.25);
+  padding: 0.4rem 1.2rem;
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+.texto-estado.ganador {
+  background: rgba(255,215,0,0.3);
+  color: #FFD700;
+  border-color: #FFD700;
+}
+
+.texto-estado.empate {
+  background: rgba(255,255,255,0.2);
+}
+
+.celebracion-ganador {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  padding: 0.95rem 1rem;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(255,215,0,0.18), rgba(88,46,16,0.22));
+  border: 1px solid rgba(255,215,0,0.32);
+}
+
+.texto-celebracion {
+  color: #fff8df;
+}
+
+.texto-celebracion p {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: rgba(255,248,223,0.85);
+}
+
+.taza-cafe {
+  position: relative;
+  width: 78px;
+  height: 68px;
+  flex-shrink: 0;
+}
+
+.cafe-liquido {
+  position: absolute;
+  left: 10px;
+  top: 16px;
+  width: 46px;
+  height: 34px;
+  border-radius: 0 0 14px 14px;
+  background: linear-gradient(180deg, #7b4b22 0%, #3b1f0d 100%);
+  border: 3px solid #fff6de;
+  box-shadow: inset 0 5px 0 rgba(255,255,255,0.18);
+}
+
+.asa-taza {
+  position: absolute;
+  right: 6px;
+  top: 22px;
+  width: 18px;
+  height: 20px;
+  border: 4px solid #fff6de;
+  border-left: 0;
+  border-radius: 0 12px 12px 0;
+}
+
+.plato-taza {
+  position: absolute;
+  left: 5px;
+  bottom: 10px;
+  width: 58px;
+  height: 8px;
+  border-radius: 999px;
+  background: #f3e7ca;
+}
+
+.taza-derramada {
+  transform: rotate(-16deg) translateX(-4px);
+}
+
+.taza-derramada .cafe-liquido {
+  box-shadow: inset 0 5px 0 rgba(255,255,255,0.1);
+}
+
+.taza-derramada .plato-taza {
+  width: 64px;
+}
+
+.charco-cafe {
+  position: absolute;
+  right: -2px;
+  bottom: 4px;
+  width: 34px;
+  height: 16px;
+  border-radius: 999px 999px 999px 999px;
+  background: radial-gradient(circle at 30% 35%, #8b5a2b 0%, #5a3014 60%, #3a1d0b 100%);
+  transform: rotate(8deg);
+  opacity: 0.95;
+}
+
+.vapor {
+  position: absolute;
+  bottom: 46px;
+  width: 10px;
+  height: 24px;
+  border-radius: 999px;
+  border: 2px solid rgba(255,255,255,0.78);
+  border-color: rgba(255,255,255,0.78) transparent transparent transparent;
+  animation: subirVapor 2.2s ease-in-out infinite;
+}
+
+.vapor-uno {
+  left: 18px;
+}
+
+.vapor-dos {
+  left: 32px;
+  animation-delay: 0.4s;
+}
+
+.vapor-tres {
+  left: 46px;
+  animation-delay: 0.8s;
+}
+
+/* --- Tablero contenedor --- */
+.contenedor-tablero {
+  background: rgba(255,255,255,0.08);
+  border-radius: 20px;
+  padding: 1rem;
+  border: 1px solid rgba(255,255,255,0.15);
+  margin-bottom: 1rem;
+}
+
+/* --- Tablero 3x3 --- */
+.tablero {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+/* --- Celdas individuales --- */
+.celda {
+  aspect-ratio: 1;
+  background: rgba(255,255,255,0.1);
+  border: 2px solid rgba(255,255,255,0.2);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Hover en celdas vacías */
+.celda:hover:not(.celda-x):not(.celda-o) {
+  background: rgba(255,255,255,0.2);
+  border-color: rgba(255,255,255,0.5);
+  transform: scale(1.04);
+}
+
+/* Ficha fantasma en hover */
+.hover-preview {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.celda:hover:not(.celda-x):not(.celda-o) .hover-preview {
+  opacity: 0.35;
+}
+
+.hover-preview .ficha-img {
+  animation: none;
+  filter: grayscale(20%);
+}
+
+/* Celda ocupada */
+.celda-x,
+.celda-o {
+  cursor: default;
+}
+
+/* Celdas ganadoras */
+.celda-ganadora {
+  background: rgba(255,215,0,0.35) !important;
+  box-shadow: 0 0 18px rgba(255,215,0,0.5);
+  animation: pulsoGanador 0.6s ease;
+}
+
+/* --- Fichas de imagen --- */
+.ficha-img {
+  width: 70%;
+  height: 70%;
+  object-fit: contain;
+  display: block;
+  animation: aparecer 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* --- Animaciones --- */
+@keyframes aparecer {
+  0%   { transform: scale(0.4) rotate(-8deg); opacity: 0; }
+  100% { transform: scale(1)   rotate(0deg);  opacity: 1; }
+}
+
+@keyframes pulsoGanador {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+@keyframes subirVapor {
+  0%   { transform: translateY(8px); opacity: 0; }
+  35%  { opacity: 0.9; }
+  100% { transform: translateY(-8px); opacity: 0; }
+}
+
+/* --- Botón Reiniciar --- */
+.btn-reiniciar {
+  width: 100%;
+  padding: 0.85rem;
+  background: rgba(255,255,255,0.15);
+  color: #fff;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.3rem;
+  letter-spacing: 0.1em;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-reiniciar:hover {
+  background: rgba(255,255,255,0.25);
+  border-color: #FFD700;
+  color: #FFD700;
+  transform: translateY(-1px);
+}
+
+.btn-reiniciar:active { transform: scale(0.98); }
+
+/* --- Botón Menú --- */
+.btn-menu {
+  width: 100%;
+  padding: 0.6rem;
+  margin-top: 0.5rem;
+  background: transparent;
+  color: rgba(255,255,255,0.5);
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-menu:hover {
+  color: #fff;
+  border-color: rgba(255,255,255,0.4);
+  background: rgba(255,255,255,0.08);
+}
+
+/* --- Pie de página --- */
+.pie-pagina {
+  text-align: center;
+  margin-top: 0.75rem;
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* =============================================
+   MENÚ DE SELECCIÓN
+   ============================================= */
+.menu-seleccion {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.menu-titulo {
+  text-align: center;
+  color: rgba(255,255,255,0.85);
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.5rem;
+}
+
+.btn-modo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  width: 100%;
+  padding: 1.2rem;
+  background: rgba(255,255,255,0.12);
+  border: 2px solid rgba(255,255,255,0.2);
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: #fff;
+}
+
+.btn-modo:hover {
+  background: rgba(255,255,255,0.22);
+  border-color: #FFD700;
+  transform: translateY(-2px);
+}
+
+.btn-modo-ia {
+  border-color: rgba(255,215,0,0.4);
+  background: rgba(255,215,0,0.1);
+}
+.btn-modo-ia:hover { background: rgba(255,215,0,0.2); }
+
+.modo-icono { font-size: 2rem; line-height: 1; }
+
+.modo-nombre {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.4rem;
+  letter-spacing: 0.05em;
+  color: #fff;
+}
+
+.modo-desc {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.6);
+  letter-spacing: 0.05em;
+}
+
+/* --- Leyenda de fichas --- */
+.cafe-tagline {
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.55);
+  letter-spacing: 0.08em;
+  margin-top: 0.3rem;
+  text-align: center;
+}
+
+.leyenda-gracas {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  background: rgba(0,0,0,0.2);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 14px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.leyenda-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: rgba(255,255,255,0.8);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.leyenda-item .ficha-img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  flex-shrink: 0;
+  animation: none;
+}
+
+@media (max-width: 560px) {
+  .btn-radio {
+    width: 100%;
+    max-width: none;
+    font-size: 0.72rem;
+    padding: 0.56rem 0.72rem;
+  }
+
+  .radio-widget {
+    bottom: 10px;
+    right: 10px;
+    width: min(210px, calc(100vw - 20px));
+  }
+
+  .panel-emisoras {
+    width: 100%;
+  }
+
+  .controles-emisora {
+    gap: 0.45rem;
+  }
+
+  .btn-control-emisora {
+    width: 34px;
+    height: 34px;
+    font-size: 1rem;
+  }
+
+  .pantalla-emisora {
+    min-width: 96px;
+    padding: 0.45rem 0.55rem;
+  }
+
+  .celebracion-ganador {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .taza-derramada {
+    transform: rotate(-10deg);
+  }
+}
